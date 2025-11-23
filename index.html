@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Madelaine ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: #000;
+            font-family: 'Georgia', serif;
+        }
+        
+        #universe {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #1a0033 0%, #000000 100%);
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        #content-container {
+            position: relative;
+            z-index: 100;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        #name {
+            font-size: 4em;
+            color: #fff;
+            text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493, 0 0 60px #ff1493;
+            animation: glow 2s ease-in-out infinite;
+            margin-bottom: 50px;
+            letter-spacing: 10px;
+            text-align: center;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493, 0 0 60px #ff1493; }
+            50% { text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff69b4, 0 0 90px #ff69b4; }
+        }
+        
+        #message-box {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 20, 147, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.3);
+        }
+        
+        #message-text {
+            font-size: 1.3em;
+            color: #fff;
+            line-height: 1.8;
+            text-align: justify;
+            min-height: 200px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+        
+        .typing-text {
+            display: inline;
+            border-right: 2px solid #ff1493;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #ff1493; }
+        }
+        
+        #button-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 20, 147, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 2em;
+            animation: floatHeart 10s infinite;
+            opacity: 0;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-50px) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-500px) scale(0.5);
+            }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(to right, white, transparent);
+            animation: shoot 3s linear infinite;
+        }
+        
+        @keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-500px) translateY(300px);
+                opacity: 0;
+            }
+        }
+        
+        #progress {
+            text-align: center;
+            color: #ff69b4;
+            margin-top: 20px;
+            font-size: 1em;
+        }
+        
+        @media (max-width: 768px) {
+            #name {
+                font-size: 2.5em;
+                letter-spacing: 5px;
+            }
+            #message-box {
+                padding: 25px;
+            }
+            #message-text {
+                font-size: 1.1em;
+            }
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="universe"></div>
+    
+    <div id="content-container">
+        <h1 id="name">PARA MI AMADA MADELAINE</h1>
+        
+        <div id="message-box">
+            <div id="message-text"></div>
+            <div id="button-container">
+                <button id="next-btn" onclick="nextParagraph()">Siguiente ❤️</button>
+            </div>
+            <div id="progress"></div>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "Se siente tan bien estar contigo, que podría jurar que es mi parte favorita de la vida. Cuando estoy contigo el mundo a mi alrededor deja de importar, y solo somos tú y yo. No importa lo que pase en ese momento, solo somos tú y yo. Amo cuando estoy cerca tuyo y puedo sentirte, me trasmites tranquilidad y paz.",
+            
+            "No sabes lo mucho que te amo, gracias por corresponder ese amor. Tengo ganas de quedarme toda la vida contigo, porque me haces más que feliz. Me gusta estar contigo, me gusta saber de ti, me gusta todo lo que tenga que ver contigo. Cuando no estás te extraño demasiado, es como si necesitara de ti siempre.",
+            
+            "No sabes lo bien que se siente saber que te tengo en mi vida, y por nada del mundo planeo perderte. Me haces muy bien, quiero y tengo planes a futuro pero contigo. Ya no necesito nadie más, porque contigo lo tengo todo. ❤️✨"
+        ];
+        
+        let currentIndex = 0;
+        let isTyping = false;
+        
+        const universe = document.getElementById('universe');
+        const messageText = document.getElementById('message-text');
+        const nextBtn = document.getElementById('next-btn');
+        const progress = document.getElementById('progress');
+        
+        // Crear estrellas
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            universe.appendChild(star);
+        }
+        
+        // Crear planetas
+        const colors = ['#ff6b9d', '#c44569', '#a55eea', '#4b7bec', '#3867d6'];
+        for (let i = 0; i < 5; i++) {
+            const planet = document.createElement('div');
+            planet.className = 'planet';
+            const size = Math.random() * 80 + 40;
+            planet.style.width = size + 'px';
+            planet.style.height = size + 'px';
+            planet.style.background = colors[i];
+            planet.style.left = Math.random() * 90 + '%';
+            planet.style.top = Math.random() * 90 + '%';
+            planet.style.animationDelay = Math.random() * 3 + 's';
+            planet.style.boxShadow = `0 0 ${size}px ${colors[i]}`;
+            universe.appendChild(planet);
+        }
+        
+        // Crear estrellas fugaces
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.width = Math.random() * 200 + 100 + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 50 + '%';
+            universe.appendChild(star);
+            
+            setTimeout(() => star.remove(), 3000);
+        }
+        
+        setInterval(createShootingStar, 4000);
+        
+        // Crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = 'TE AMO MADELAINE';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '0';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            universe.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 10000);
+        }
+        
+        setInterval(createHeart, 3000);
+        
+        // Efecto de escritura
+        function typeWriter(text, element, speed = 50) {
+            return new Promise((resolve) => {
+                element.innerHTML = '<span class="typing-text"></span>';
+                const typingSpan = element.querySelector('.typing-text');
+                let i = 0;
+                isTyping = true;
+                nextBtn.disabled = true;
+                nextBtn.style.opacity = '0.5';
+                
+                function type() {
+                    if (i < text.length) {
+                        typingSpan.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    } else {
+                        typingSpan.classList.remove('typing-text');
+                        isTyping = false;
+                        nextBtn.disabled = false;
+                        nextBtn.style.opacity = '1';
+                        resolve();
+                    }
+                }
+                type();
+            });
+        }
+        
+        function updateProgress() {
+            progress.textContent = `${currentIndex + 1} de ${messages.length}`;
+        }
+        
+        async function nextParagraph() {
+            if (isTyping) return;
+            
+            if (currentIndex < messages.length) {
+                await typeWriter(messages[currentIndex], messageText, 40);
+                currentIndex++;
+                updateProgress();
+                
+                if (currentIndex === messages.length) {
+                    nextBtn.textContent = '💕 Fin 💕';
+                    nextBtn.onclick = () => {
+                        currentIndex = 0;
+                        nextBtn.textContent = 'Siguiente ❤️';
+                        nextParagraph();
+                    };
+                }
+            }
+        }
+        
+        // Iniciar con el primer mensaje
+        updateProgress();
+        nextParagraph();
+    </script>
+</body>
+</html>
